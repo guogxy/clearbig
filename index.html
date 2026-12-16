@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="night">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ClearBig: Large Live Captions | 100% Offline Senior Speech to Text</title>
+  <meta name="description" content="Giant 90pt WCAG AAA live captions for seniors on iPad and iPhone. Runs 100% offline with built-in speech models, zero hearing-aid audio ducking, 23 spoken languages, and zero subscriptions.">
+  <link rel="canonical" href="https://guogxy.github.io/clearbig/">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ClearBig">
+  <meta property="og:title" content="ClearBig: Large Live Captions for Seniors">
+  <meta property="og:description" content="Instant 90pt offline live captions on iPad and iPhone. Hearing-aid safe, 23 spoken languages, custom family and medication dictionary, zero ads, and zero subscriptions.">
+  <meta property="og:url" content="https://guogxy.github.io/clearbig/">
+  <meta property="og:image" content="https://guogxy.github.io/clearbig/assets/app-icon.png">
+  <meta property="og:image:width" content="1024">
+  <meta property="og:image:height" content="1024">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="ClearBig: Large Live Captions for Seniors">
+  <meta name="twitter:description" content="Giant 90pt offline live captions for iPad and iPhone with hearing-aid zero-ducking protection.">
+  <meta name="twitter:image" content="https://guogxy.github.io/clearbig/assets/app-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {
+        var saved = window.localStorage.getItem("clearbig-theme");
+        if (saved === "daylight" || saved === "night") {
+          document.documentElement.setAttribute("data-theme", saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="index.html">
+        <img class="brand-icon" src="assets/app-icon.png" alt="" width="40" height="40">
+        <span>ClearBig</span>
+      </a>
+
+      <nav class="header-nav" aria-label="Primary navigation">
+        <a href="index.html" aria-current="page">Overview</a>
+        <a href="support.html">Support</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+      </nav>
+
+      <div class="header-controls">
+        <div class="theme-segment" role="group" aria-label="Display contrast theme">
+          <button type="button" data-theme-choice="night" aria-pressed="true">Night Amber</button>
+          <button type="button" data-theme-choice="daylight" aria-pressed="false">Daylight</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero">
+      <div class="container">
+        <div class="hero-head">
+          <img class="hero-app-mark" src="assets/app-icon.png" alt="ClearBig app icon" width="84" height="84">
+          <h1 class="hero-title">Giant offline captions built for seniors.</h1>
+          <p class="hero-sub">Instant 90pt captions on iPad and iPhone that run completely offline, protect hearing-aid audio, and stay free forever.</p>
+          <div class="hero-cta-row">
+            <a class="btn-primary" href="support.html">Read the caregiver setup guide</a>
+          </div>
+        </div>
+
+        <div class="stage-wrap" id="kiosk-stage">
+          <div class="stage-toolbar">
+            <div class="scenario-tabs" role="tablist" aria-label="Interactive caption preview scenarios">
+              <button type="button" role="tab" data-scenario="doctor" aria-selected="true">Doctor visit</button>
+              <button type="button" role="tab" data-scenario="dinner" aria-selected="false">Family dinner</button>
+              <button type="button" role="tab" data-scenario="reply" aria-selected="false">Quick Reply 180°</button>
+            </div>
+
+            <label class="size-control" for="caption-size-slider">
+              <span>Caption size</span>
+              <input id="caption-size-slider" type="range" min="60" max="120" step="5" value="90" aria-label="Preview caption text size from 60pt to 120pt">
+              <output id="caption-size-readout" for="caption-size-slider">90 pt</output>
+            </label>
+          </div>
+
+          <div class="kiosk-frame" id="kiosk-frame" aria-live="polite">
+            <div class="kiosk-topbar">
+              <div class="kiosk-status">
+                <span class="kiosk-status-indicator" aria-hidden="true"></span>
+                <span id="kiosk-status-text">Listening Live (Offline, Airplane Mode)</span>
+              </div>
+              <div class="kiosk-topbar-meta">
+                <span>Hearing-Aid Safe Mic</span>
+                <span>Child Lock On (Hold 3s)</span>
+              </div>
+            </div>
+
+            <div class="kiosk-canvas" id="kiosk-canvas">
+              <p class="caption-line caption-line--previous" style="margin: 0; font-size: 31px;">Your blood pressure is <span class="vocab-mark">118/74</span> today, looking steady.</p>
+              <p class="caption-line" style="margin: 0; font-size: 40px;"><span class="vocab-mark">Dr. Patel</span> says keep taking <span class="vocab-mark">Metformin</span> with breakfast.</p>
+            </div>
+
+            <div class="kiosk-replies" aria-label="Quick reply buttons">
+              <button type="button" class="reply-btn" data-reply-text="Please speak a little slower.">Please speak a little slower.</button>
+              <button type="button" class="reply-btn" data-reply-text="Could you repeat that, please?">Could you repeat that, please?</button>
+              <button type="button" class="reply-btn" data-reply-text="I understand, thank you!">I understand, thank you!</button>
+            </div>
+
+            <div class="reply-overlay" id="reply-overlay" role="dialog" aria-modal="true" aria-labelledby="reply-overlay-text" hidden>
+              <div class="reply-overlay-text" id="reply-overlay-text">Please speak a little slower.</div>
+              <div class="reply-overlay-controls">
+                <button type="button" class="reply-overlay-btn" id="reply-flip-btn">Flip 180° for person across</button>
+                <button type="button" class="reply-overlay-btn reply-overlay-btn--ghost" id="reply-close-btn">Close card</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--surface" id="offline">
+      <div class="container editorial-split">
+        <div>
+          <h2 class="section-heading">Works in airplane mode with zero extra downloads.</h2>
+          <p class="section-intro">Hospital exam rooms, senior residences, and family kitchens often have weak signal. ClearBig bundles its on-device speech recognition engine directly inside the app so captions start in under a second with no Wi-Fi, no cellular data, and no cloud accounts.</p>
+
+          <ul class="feature-list">
+            <li>
+              <h3>Ready immediately after install</h3>
+              <p>Built-in CoreML speech models run locally on the Apple Neural Engine from the very first launch, with zero extra model downloads required before listening.</p>
+            </li>
+            <li>
+              <h3>Quiet-room silence filtering</h3>
+              <p>On-device Silero voice activity detection filters out room noise and pauses, preventing phantom captions from appearing when nobody is speaking.</p>
+            </li>
+            <li>
+              <h3>Thermal protection for older iPads</h3>
+              <p>During long family dinners or clinic visits, ClearBig monitors device temperature and automatically shifts to a lighter local model so captions stay steady without crashing.</p>
+            </li>
+          </ul>
+        </div>
+
+        <div class="editorial-visual">
+          <div class="diagram-panel">
+            <h3>On-device offline caption pipeline</h3>
+            <div class="signal-flow">
+              <div class="signal-step">
+                <div class="signal-glyph" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
+                </div>
+                <div>
+                  <strong>Directional built-in microphone</strong>
+                  <span>Captures the speaker across the table directly in memory</span>
+                </div>
+              </div>
+
+              <div class="signal-step">
+                <div class="signal-glyph" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h3l2-6 4 12 3-8 2 2h6"/></svg>
+                </div>
+                <div>
+                  <strong>Silero VAD speech gate</strong>
+                  <span>Ignores silence and clatter so quiet rooms stay clean</span>
+                </div>
+              </div>
+
+              <div class="signal-step">
+                <div class="signal-glyph" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="16" x="4" y="4" rx="2"/><rect width="6" height="6" x="9" y="9" rx="1"/><path d="M15 2v2"/><path d="M15 20v2"/><path d="M2 15h2"/><path d="M2 9h2"/><path d="M20 15h2"/><path d="M20 9h2"/><path d="M9 2v2"/><path d="M9 20v2"/></svg>
+                </div>
+                <div>
+                  <strong>Bundled CoreML speech engine</strong>
+                  <span>Transcribes locally on Apple Silicon with custom names biased in</span>
+                </div>
+              </div>
+
+              <div class="signal-step">
+                <div class="signal-glyph" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                </div>
+                <div>
+                  <strong>WCAG AAA 60pt to 120pt display</strong>
+                  <span>Renders live captions with zero audio sent off the device</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="hearing-aid">
+      <div class="container editorial-split editorial-split--reverse">
+        <div>
+          <h2 class="section-heading">Hearing-aid zero-ducking guarantee.</h2>
+          <p class="section-intro">Many caption apps accidentally switch Bluetooth or Made-for-iPhone hearing aids into muffled telephone-call mode, lowering ambient sound right when a senior needs it most. ClearBig is engineered from the ground up to keep hearing aids untouched.</p>
+
+          <ul class="feature-list">
+            <li>
+              <h3>Pure listen-only audio session</h3>
+              <p>ClearBig uses an input-only recording session and never activates Bluetooth HFP call routing, speech synthesis, or system alert chimes.</p>
+            </li>
+            <li>
+              <h3>Prefers the device's own microphone</h3>
+              <p>Audio capture locks onto the iPad or iPhone built-in microphone oriented toward the person speaking, letting hearing aids stay focused on natural room audio.</p>
+            </li>
+            <li>
+              <h3>Live orientation guide in settings</h3>
+              <p>Caregiver Settings displays which physical edge of the iPad or iPhone to point toward a doctor or family member along with a live input level meter.</p>
+            </li>
+          </ul>
+        </div>
+
+        <div class="editorial-visual">
+          <div class="diagram-panel">
+            <h3>How ClearBig keeps hearing aids natural</h3>
+            <div class="signal-flow">
+              <div class="signal-step">
+                <div class="signal-glyph" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8.5a6.5 6.5 0 1 1 13 0c0 6-6 6-6 10a3.5 3.5 0 1 1-7 0"/><path d="M15 8.5a2.5 2.5 0 0 0-5 0v1a2 2 0 1 1 0 4"/></svg>
+                </div>
+                <div>
+                  <strong>Hearing aids stay in everyday mode</strong>
+                  <span>No Bluetooth HFP hijack, no muffled mono audio, zero volume ducking</span>
+                </div>
+              </div>
+
+              <div class="signal-step">
+                <div class="signal-glyph" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg>
+                </div>
+                <div>
+                  <strong>Zero sound output from ClearBig</strong>
+                  <span>Visual amber perimeter alerts and gentle haptics replace audio chimes</span>
+                </div>
+              </div>
+
+              <div class="signal-step">
+                <div class="signal-glyph" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="12" x2="12.01" y1="18" y2="18"/></svg>
+                </div>
+                <div>
+                  <strong>Tabletop directional pickup</strong>
+                  <span>Stand the iPad on a dining table or clinic desk aimed at the speaker</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--surface" id="caregiver-tools">
+      <div class="container">
+        <h2 class="section-heading">Designed for seniors to read and caregivers to configure once.</h2>
+        <p class="section-intro">Every control on the live screen uses large high-contrast borders and WCAG AAA color pairings engineered for cataracts, glare sensitivity, and unsteady taps.</p>
+
+        <div class="capability-grid">
+          <div class="capability-item">
+            <h3>Custom family and medication dictionary</h3>
+            <p>Add grandchildren's names, doctors, clinics, and prescriptions such as Metformin or Eliquis. ClearBig biases on-device recognition toward those words and underlines them live so key details stand out immediately.</p>
+          </div>
+
+          <div class="capability-item">
+            <h3>Full-screen 180-degree Quick Reply flip cards</h3>
+            <p>Three oversized bottom buttons let a senior respond with one tap ("Please speak a little slower.", "Could you repeat that, please?", or custom phrases) and flip the card 180 degrees upright for someone sitting across the table.</p>
+          </div>
+
+          <div class="capability-item">
+            <h3>1-second offline Caregiver QR transfer</h3>
+            <p>Set up family names, medications, text size, contrast theme, and quick replies on your own iPhone, generate a local QR code, and scan once on a parent's iPad. No cloud sync, no login, and no server relay.</p>
+          </div>
+
+          <div class="capability-item">
+            <h3>24-hour auto-pruning local history</h3>
+            <p>Need to review doctor instructions after an appointment? Search or copy plain-text conversation notes inside Caregiver Settings. Notes stay strictly on the device and automatically delete after 24 hours.</p>
+          </div>
+
+          <div class="capability-item">
+            <h3>3-second Child Lock and Guided Access</h3>
+            <p>Accidental single taps or swipes never leave live captions. Caregivers press and hold the top-right lock for 3 seconds to open settings, and an included 3-step Apple Guided Access walkthrough blocks incoming notifications.</p>
+          </div>
+
+          <div class="capability-item">
+            <h3>Silent name flash and living-room TV mode</h3>
+            <p>Enter a senior's own name to trigger a gentle amber perimeter flash when someone calls them across the room. Connect AirPlay or USB-C HDMI to project pure 120pt captions onto a living-room television.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="languages">
+      <div class="container">
+        <h2 class="section-heading">23 spoken languages and 25 interface languages.</h2>
+        <p class="section-intro">Built for multilingual households and international families, with regional dialect tuning and automatic bilingual switching between two household languages.</p>
+
+        <div class="language-columns">
+          <div>
+            <ul class="language-grid" aria-label="23 supported offline spoken languages">
+              <li><strong>English</strong> (US, UK, AU, CA, IN)</li>
+              <li><strong>Español</strong> (MX, ES, AR, 419, PR)</li>
+              <li><strong>Português</strong> (BR, PT)</li>
+              <li><strong>Français</strong> (FR, CA, BE, CH)</li>
+              <li><strong>Deutsch</strong> (DE, AT, CH)</li>
+              <li><strong>Italiano</strong></li>
+              <li><strong>Nederlands</strong> (NL, BE)</li>
+              <li><strong>Polski</strong></li>
+              <li><strong>Svenska</strong></li>
+              <li><strong>Dansk</strong></li>
+              <li><strong>Norsk</strong></li>
+              <li><strong>Suomi</strong></li>
+              <li><strong>Čeština</strong></li>
+              <li><strong>Română</strong></li>
+              <li><strong>Українська</strong></li>
+              <li><strong>Ελληνικά</strong></li>
+              <li><strong>Magyar</strong></li>
+              <li><strong>Català</strong></li>
+              <li><strong>Hrvatski</strong></li>
+              <li><strong>Slovenčina</strong></li>
+              <li><strong>Български</strong></li>
+              <li><strong>Türkçe</strong></li>
+              <li><strong>中文</strong> (Mandarin)</li>
+            </ul>
+          </div>
+
+          <div class="language-note">
+            <h3>25 localized app interfaces</h3>
+            <p>Caregiver menus, guided setup steps, and default quick replies are natively localized across 25 languages and regional variants, including Simplified and Traditional Chinese, Brazilian and European Portuguese, Norwegian Bokmål, and 20 additional European and global locales.</p>
+            <p>Enable Household Bilingual Auto-Detect in Caregiver Settings so family visits switch cleanly between two spoken languages sentence by sentence without manual toggles.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--surface" id="transparency">
+      <div class="container transparency-grid">
+        <div>
+          <h2 class="section-heading">Free forever with zero ads and zero subscriptions.</h2>
+          <p class="section-intro">Seniors and families should never face recurring paywalls or flashing banners just to follow a conversation at the dinner table or doctor's office.</p>
+
+          <ul class="promise-points">
+            <li>Every captioning, vocabulary, QR sync, TV mode, and accessibility feature is unlocked for free.</li>
+            <li>Zero monthly subscriptions, zero trials that expire, and zero accounts to register.</li>
+            <li>Zero advertisements, zero third-party analytics SDKs, and zero cloud audio collection.</li>
+          </ul>
+        </div>
+
+        <div class="tip-summary">
+          <h3>Optional StoreKit 2 Tip Jar</h3>
+          <p>Inside Caregiver Settings only, families who find ClearBig helpful can leave a voluntary one-time tip through Apple's App Store to help fund ongoing offline speech model maintenance and independent iOS accessibility development.</p>
+          <table class="tip-tiers-table" aria-label="Optional Tip Jar amounts">
+            <tbody>
+              <tr>
+                <td>Coffee tip</td>
+                <td>$5</td>
+              </tr>
+              <tr>
+                <td>Lunch tip</td>
+                <td>$10</td>
+              </tr>
+              <tr>
+                <td>Bouquet tip</td>
+                <td>$20</td>
+              </tr>
+              <tr>
+                <td>Warm appreciation tip</td>
+                <td>$25</td>
+              </tr>
+              <tr>
+                <td>Supporter star tip</td>
+                <td>$50</td>
+              </tr>
+              <tr>
+                <td>Champion tip</td>
+                <td>$100</td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="tip-fineprint">Tips are strictly optional consumable in-app purchases processed by Apple via StoreKit 2. Leaving a tip never unlocks extra features and is never required to use ClearBig.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <div class="footer-brand-row">
+          <img class="brand-icon" src="assets/app-icon.png" alt="" width="36" height="36">
+          <span class="footer-brand-name">ClearBig: Large Live Captions</span>
+        </div>
+        <p>100% offline senior captioning for iPad and iPhone. Built with WCAG AAA contrast, zero tracking, and hearing-aid safe audio.</p>
+      </div>
+
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="support.html">Support &amp; FAQ</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Use</a>
+        <a href="https://github.com/guogxy/clearbig/issues" rel="noopener noreferrer">GitHub Issues</a>
+        <a href="mailto:guogxy@hotmail.com">guogxy@hotmail.com</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="assets/site.js" defer></script>
+</body>
+</html>
