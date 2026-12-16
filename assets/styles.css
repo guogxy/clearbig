@@ -745,6 +745,26 @@ a:hover {
 }
 
 /* Two-Column Capability Columns (Clean Divider Rhythm) */
+.showcase-figure {
+  margin: 2.25rem 0 0;
+}
+
+.showcase-figure img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: var(--radius-lg);
+  border: var(--border-w) solid var(--border-strong);
+  box-shadow: var(--shadow-stage);
+}
+
+.showcase-figure figcaption {
+  margin-top: 0.9rem;
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+  max-width: var(--prose-width);
+}
+
 .capability-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
