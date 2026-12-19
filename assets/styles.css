@@ -284,9 +284,43 @@ a:hover {
 .hero-app-mark {
   width: 80px;
   height: 80px;
-  margin: 0 auto 1.25rem;
+  margin: 0 auto 1.1rem;
   border-radius: 20px;
   box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+}
+
+.hero-status-wrap {
+  margin: 0 auto 1.25rem;
+  display: flex;
+  justify-content: center;
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.42rem 1rem;
+  border-radius: 999px;
+  border: 2px solid var(--border-subtle);
+  background-color: var(--surface-elevated);
+  color: var(--text-primary);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  text-decoration: none;
+  line-height: 1.25;
+}
+
+.status-pill:hover {
+  border-color: var(--border-strong);
+  opacity: 1;
+}
+
+.status-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: var(--status-ok);
+  flex-shrink: 0;
 }
 
 [data-theme="daylight"] .hero-app-mark {
@@ -314,6 +348,31 @@ a:hover {
   margin-top: 1.9rem;
   display: flex;
   justify-content: center;
+}
+
+.hero-meta-strip {
+  list-style: none;
+  margin: 1.15rem auto 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 0.65rem;
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+
+.hero-meta-strip li {
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  background-color: var(--surface);
+}
+
+.bottom-cta-row {
+  margin-top: 1.75rem;
+  display: flex;
+  justify-content: flex-start;
 }
 
 .btn-primary {
